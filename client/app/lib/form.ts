@@ -9,7 +9,7 @@
  * Example (India): 919876543210   ·   Example (US): 15551234567
  * 👉 Replace the placeholder below with your real number.
  */
-export const WHATSAPP_NUMBER = "8102397695";
+export const WHATSAPP_NUMBER = "918102397695";
 
 export type Option = { value: string; label: string; emoji: string };
 
