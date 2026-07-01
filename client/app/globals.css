@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Romantic dating-app theme
+   Palette + gradients follow design.md
+--------------------------------------------------------------------------- */
+:root {
+  --background: #fff7f8;
+  --surface: #ffffff;
+  --primary: #e94e77;
+  --primary-light: #ff8fab;
+  --secondary: #ffb3c6;
+  --accent: #9d4edd;
+  --text-primary: #2b1b24;
+  --text-secondary: #7a5c66;
+  --border: #f3c6d3;
+  --success: #43aa8b;
+
+  --grad-soft: linear-gradient(135deg, #fff0f3, #ffe5ec, #f8edff);
+  --grad-warm: linear-gradient(135deg, #ff758f, #ff8fab, #c77dff);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-line: var(--border);
+  --color-success: var(--success);
+
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-poppins);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+/* ---------------------------------------------------------------------------
+   Dreamy background with soft floating blobs.
+   Rendered as a FIXED layer behind everything so it never traps page scroll.
+--------------------------------------------------------------------------- */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--grad-soft);
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(60px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.blob-1 {
+  width: 26rem;
+  height: 26rem;
+  top: -6rem;
+  left: -6rem;
+  background: radial-gradient(circle at 30% 30%, #ff8fab, transparent 70%);
+  animation: float 14s ease-in-out infinite;
+}
+
+.blob-2 {
+  width: 22rem;
+  height: 22rem;
+  bottom: -5rem;
+  right: -4rem;
+  background: radial-gradient(circle at 60% 40%, #c77dff, transparent 70%);
+  animation: float 18s ease-in-out infinite reverse;
+}
+
+.blob-3 {
+  width: 16rem;
+  height: 16rem;
+  top: 40%;
+  right: 12%;
+  background: radial-gradient(circle at 50% 50%, #ffd6a5, transparent 70%);
+  animation: float 20s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------------------
+   Glass form card
+--------------------------------------------------------------------------- */
+.form-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 182, 193, 0.35);
+  border-radius: 28px;
+  box-shadow: 0 24px 80px rgba(233, 78, 119, 0.16);
+}
+
+/* ---------------------------------------------------------------------------
+   Inputs
+--------------------------------------------------------------------------- */
+.field-input {
+  width: 100%;
+  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  background: #fffdfe;
+  padding: 0.85rem 1rem;
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    background 0.25s ease;
+  outline: none;
+}
+
+.field-input::placeholder {
+  color: #c9a9b4;
+}
+
+.field-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(233, 78, 119, 0.12);
+  background: #fff;
+}
+
+.field-input.has-error {
+  border-color: #e5484d;
+  box-shadow: 0 0 0 4px rgba(229, 72, 77, 0.1);
+}
+
+/* ---------------------------------------------------------------------------
+   Option pills
+--------------------------------------------------------------------------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: #fff2f6;
+  color: var(--text-primary);
+  padding: 0.7rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.25s ease,
+    background 0.25s ease, border-color 0.25s ease;
+  user-select: none;
+}
+
+.pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-light);
+}
+
+.pill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pill-selected {
+  background: var(--grad-warm);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 10px 24px rgba(233, 78, 119, 0.25);
+  animation: pop 0.28s ease;
+}
+
+.pill-selected:hover {
+  border-color: transparent;
+}
+
+.pill-check {
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+/* ---------------------------------------------------------------------------
+   Buttons
+--------------------------------------------------------------------------- */
+.btn-primary {
+  background: var(--grad-warm);
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.9rem 1.6rem;
+  box-shadow: 0 14px 30px rgba(233, 78, 119, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(233, 78, 119, 0.34);
+  filter: brightness(1.03);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1.5px solid var(--border);
+  color: var(--primary);
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 0.9rem 1.4rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-light);
+  background: #fff;
+}
+
+/* ---------------------------------------------------------------------------
+   Chips (profile preview tags)
+--------------------------------------------------------------------------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  background: #fff0f4;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 0.4rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------------------
+   Progress bar
+--------------------------------------------------------------------------- */
+.progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #ffe1e9;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--grad-warm);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------------------------------------------------------------------------
+   Animations
+--------------------------------------------------------------------------- */
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(20px, -24px) scale(1.06);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+  20%,
+  80% {
+    transform: translateX(2px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-4px);
+  }
+  40%,
+  60% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes pulseHeart {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+.step-enter {
+  animation: fadeInUp 0.4s ease both;
+}
+
+.error-shake {
+  animation: shake 0.4s ease;
+}
+
+.pulse-heart {
+  animation: pulseHeart 1.4s ease-in-out infinite;
+}
+
+@media (max-width: 640px) {
+  .blob {
+    filter: blur(48px);
+    opacity: 0.4;
+  }
+  .blob-1 {
+    width: 16rem;
+    height: 16rem;
+  }
+  .blob-2 {
+    width: 14rem;
+    height: 14rem;
+  }
+  .blob-3 {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob,
+  .step-enter,
+  .pill-selected,
+  .error-shake,
+  .pulse-heart {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.001ms !important;
+  }
+}
